@@ -10,6 +10,13 @@
             <Style TargetType="ListViewItem">
                 <EventSetter Event="MouseLeftButtonUp" Handler="ListViewItem_MouseLeftButtonUp" />
             </Style>
+            <Style TargetType="TextBox">
+                <Style.Triggers>
+                    <Trigger Property="Validation.HasError" Value="True">
+                        <Setter Property="ToolTip" Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)/ErrorContent}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
             <system:Double x:Key="smallFontSize">14</system:Double>
             <system:Double x:Key="medFontSize">18</system:Double>
             <system:Double x:Key="bigFontSize">24</system:Double>

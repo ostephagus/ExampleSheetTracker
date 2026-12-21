@@ -64,7 +64,7 @@
                     <GridViewColumn Header="" Width="150">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBox Text="{Binding Name}" FontSize="{StaticResource medFontSize}" />
+                                <TextBox Text="{Binding Name, NotifyOnSourceUpdated=True}" SourceUpdated="TextBox_SourceUpdated" FontSize="{StaticResource medFontSize}" />
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>

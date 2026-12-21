@@ -12,8 +12,17 @@ namespace UserInterface.Popups.Views
         {
             InitializeComponent();
         }
+        private bool DatesValid => startDatePicker.SelectedDate < dueDatePicker.SelectedDate;
+
+        private void DatePicker_SelectedDateChanged(object? sender, SelectionChangedEventArgs e)
+        {
+            // Can be raised during InitializeComponent, before the button exists
+            if (okButton is not null) okButton.IsEnabled = DatesValid;
+        }
+
         private void OkButton_Click(object sender, RoutedEventArgs e)
         {
+            if (!DatesValid) return;
             startDatePicker.GetBindingExpression(DatePicker.SelectedDateProperty).UpdateSource();
             dueDatePicker.GetBindingExpression(DatePicker.SelectedDateProperty).UpdateSource();
             DialogResult = true;

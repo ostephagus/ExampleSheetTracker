@@ -53,6 +53,7 @@ namespace UserInterface.UserControls.ViewModels
             OnPropertyChanged(this, nameof(ProgressMaybe));
             OnPropertyChanged(this, nameof(Progress));
             OnPropertyChanged(this, nameof(DaysAhead));
+            NotifyDataChanged();
         }
 
         public void OnDatesChanged()
@@ -61,6 +62,7 @@ namespace UserInterface.UserControls.ViewModels
             OnPropertyChanged(this, nameof(DueDate));
             OnPropertyChanged(this, nameof(ExpectedProgress));
             OnPropertyChanged(this, nameof(DaysAhead));
+            NotifyDataChanged();
         }
     }
 }

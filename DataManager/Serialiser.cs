@@ -16,9 +16,12 @@ namespace DataManager
         public void Serialise(Part[] data)
         {
             XmlSerializer serialiser = new XmlSerializer(typeof(Part[]));
-            StreamWriter writer = new StreamWriter(filename);
-            serialiser.Serialize(writer, data);
-            writer.Close();
+            string temporaryFilename = filename + ".tmp";
+            using (StreamWriter writer = new StreamWriter(temporaryFilename))
+            {
+                serialiser.Serialize(writer, data);
+            }
+            File.Move(temporaryFilename, filename, true);
         }
 
         public Part[]? Deserialise()

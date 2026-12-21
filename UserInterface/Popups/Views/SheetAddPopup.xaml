@@ -38,10 +38,10 @@
         </Grid.ColumnDefinitions>
         <Button Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" FontSize="{StaticResource medFontSize}" Command="{Binding SetSheetDates}">Set 2 weeks from last sheet</Button>
         <TextBlock Grid.Row="1" Grid.Column="0">Start date:</TextBlock>
-        <DatePicker Grid.Row="1" Grid.Column="1" x:Name="startDatePicker" SelectedDate="{Binding StartDate, UpdateSourceTrigger=Explicit}" />
+        <DatePicker Grid.Row="1" Grid.Column="1" x:Name="startDatePicker" SelectedDateChanged="DatePicker_SelectedDateChanged" SelectedDate="{Binding StartDate, UpdateSourceTrigger=Explicit}" />
         <TextBlock Grid.Row="2" Grid.Column="0">Due date:</TextBlock>
-        <DatePicker Grid.Row="2" Grid.Column="1" x:Name="dueDatePicker" SelectedDate="{Binding DueDate, UpdateSourceTrigger=Explicit}" />
+        <DatePicker Grid.Row="2" Grid.Column="1" x:Name="dueDatePicker" SelectedDateChanged="DatePicker_SelectedDateChanged" SelectedDate="{Binding DueDate, UpdateSourceTrigger=Explicit}" />
         <Button Grid.Row="3" Grid.Column="0" Click="CancelButton_Click" IsCancel="True">Cancel</Button>
-        <Button Grid.Row="3" Grid.Column="1" Click="OkButton_Click" IsDefault="True">OK</Button>
+        <Button Grid.Row="3" Grid.Column="1" x:Name="okButton" Click="OkButton_Click" IsDefault="True">OK</Button>
     </Grid>
 </Window>

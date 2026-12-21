@@ -1,5 +1,7 @@
 ﻿using DataManager;
 using System.ComponentModel;
+using System.IO;
+using System.Windows;
 using System.Windows.Controls;
 using UserInterface.UserControls.ViewModels;
 using UserInterface.UserControls.Views;
@@ -8,7 +10,7 @@ namespace UserInterface
 {
     public class AppVM : ViewModelBase
     {
-        private Part[] data;
+        private PartList home;
         private UserControl currentUserControl;
         private Serialiser serialiser;
         
@@ -38,10 +40,10 @@ namespace UserInterface
         {
             // Deserialise data and add it to a PartList
             serialiser = new Serialiser("Data.xml");
-            data = serialiser.Deserialise() 
+            Part[] data = serialiser.Deserialise() 
                 ?? throw new InvalidOperationException("Data was not received from serialiser.");
             
-            PartList home = new PartList();
+            home = new PartList();
             foreach (Part part in data) home.AddItem(part);
 
             // Display this PartList in the corresponding UserControl
@@ -53,6 +55,7 @@ namespace UserInterface
 
             // Initialise other properties
             NavBarSelectCommand = new(this);
+            DataChanged += Save;
         }
 
         public void PushWindow(WindowContainer window)
@@ -72,9 +75,21 @@ namespace UserInterface
             return poppedItem;
         }
 
+        public void Save()
+        {
+            try
+            {
+                serialiser.Serialise(home.List.ToArray());
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                MessageBox.Show($"Could not save: {e.Message}");
+            }
+        }
+
         public void OnClose()
         {
-            serialiser.Serialise(data);
+            Save();
         }
     }
 }

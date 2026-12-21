@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using UserInterface.UserControls.ViewModels;
 
 namespace UserInterface.UserControls.Views
@@ -28,6 +29,11 @@ namespace UserInterface.UserControls.Views
             {
                 OnQuestionsChanged();
             }
+        }
+
+        private void TextBox_SourceUpdated(object? sender, DataTransferEventArgs e)
+        {
+            ViewModelBase.NotifyDataChanged();
         }
 
         private void CheckBox_CheckedChanged(object sender, RoutedEventArgs e)

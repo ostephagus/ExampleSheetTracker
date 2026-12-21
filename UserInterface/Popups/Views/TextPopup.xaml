@@ -31,8 +31,8 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
         <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" FontSize="{StaticResource bigFontSize}" Margin="5 5 5 5" Text="{Binding Prompt}" d:Text="Prompt:" />
-        <TextBox Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" x:Name="inputTextBox" FontSize="{StaticResource medFontSize}" Margin="5 5 5 5" d:Text="Placeholder text" Text="{Binding InputText, UpdateSourceTrigger=Explicit}" />
+        <TextBox Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" x:Name="inputTextBox" FontSize="{StaticResource medFontSize}" Margin="5 5 5 5" d:Text="Placeholder text" Text="{Binding InputText, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
         <Button Grid.Row="2" Grid.Column="0" Click="CancelButton_Click" IsCancel="True">Cancel</Button>
-        <Button Grid.Row="2" Grid.Column="1" Click="OkButton_Click" IsDefault="True">OK</Button>
+        <Button Grid.Row="2" Grid.Column="1" x:Name="okButton" Click="OkButton_Click" IsDefault="True">OK</Button>
     </Grid>
 </Window>

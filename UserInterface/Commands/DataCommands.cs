@@ -20,9 +20,12 @@ namespace UserInterface.Commands
                     textPopup.Title = "Edit course name";
                     textPopup.Prompt = "Course name";
                     textPopup.InputText = course.Name;
-                    textPopup.ShowDialog();
-                    course.SetName(textPopup.InputText);
-                    parentViewModel.OnItemsChanged();
+                    if (textPopup.ShowDialog() == true)
+                    {
+                        course.SetName(textPopup.InputText);
+                        parentViewModel.OnItemsChanged();
+                        ViewModelBase.NotifyDataChanged();
+                    }
                 }
             }
         }
@@ -40,6 +43,7 @@ namespace UserInterface.Commands
                 {
                     parentViewModel.Items?.Add(new Course(textPopup.InputText, new List<Sheet>()));
                     parentViewModel.OnItemsChanged();
+                    ViewModelBase.NotifyDataChanged();
                 }
             }
         }
@@ -66,6 +70,7 @@ namespace UserInterface.Commands
                 {
                     parentViewModel.Items?.Add(sheetToAdd);
                     parentViewModel.OnItemsChanged();
+                    ViewModelBase.NotifyDataChanged();
                 }
             }
         }
@@ -76,14 +81,17 @@ namespace UserInterface.Commands
 
             public override bool CanExecute(object? parameter)
             {
-                return parentViewModel.Items?.Count < 3;
+                return MissingTerms().Length > 0;
             }
+
+            private string[] MissingTerms() =>
+                Enum.GetNames(typeof(TermName)).Except(parentViewModel.Items?.Select(term => term.Name) ?? []).ToArray();
 
             public override void Execute(object? parameter)
             {
                 EnumPopup popup = new EnumPopup();
                 
-                popup.Options = Enum.GetNames(typeof(TermName));
+                popup.Options = MissingTerms();
                 popup.Prompt = "Select term to add";
                 
                 if (popup.Options is not null && popup.Options.Length > 0)
@@ -95,6 +103,8 @@ namespace UserInterface.Commands
                 {
                     parentViewModel.Items?.Add(new Term((TermName)Enum.Parse(typeof(TermName), popup.SelectedOption)));
                     parentViewModel.OnItemsChanged();
+                    OnCanExecuteChanged(this, EventArgs.Empty);
+                    ViewModelBase.NotifyDataChanged();
                 }
             }
         }
@@ -103,11 +113,19 @@ namespace UserInterface.Commands
         {
             public AddPart(PartListVM parentViewModel) : base(parentViewModel) { }
 
+            public override bool CanExecute(object? parameter)
+            {
+                return MissingParts().Length > 0;
+            }
+
+            private string[] MissingParts() =>
+                Enum.GetNames(typeof(PartName)).Except(parentViewModel.Items?.Select(part => part.Name) ?? []).ToArray();
+
             public override void Execute(object? parameter)
             {
                 EnumPopup popup = new EnumPopup();
 
-                popup.Options = Enum.GetNames(typeof(PartName));
+                popup.Options = MissingParts();
                 popup.Prompt = "Select part to add";
                 
                 if (popup.Options is not null && popup.Options.Length > 0)
@@ -117,10 +135,10 @@ namespace UserInterface.Commands
 
                 if (popup.ShowDialog() == true)
                 {
-                    
                     parentViewModel.Items?.Add(new Part((PartName)Enum.Parse(typeof(PartName), popup.SelectedOption)));
-                    
                     parentViewModel.OnItemsChanged();
+                    OnCanExecuteChanged(this, EventArgs.Empty);
+                    ViewModelBase.NotifyDataChanged();
                 }
             }
         }
@@ -158,6 +176,23 @@ namespace UserInterface.Commands
                 parentViewModel.StartDate = previousSheet.DueDate.ToDateTime(new TimeOnly());
                 parentViewModel.DueDate = parentViewModel.StartDate.AddDays(14);
                 parentViewModel.OnDatesChanged();
+            }
+        }
+
+        public class ChangeQuestionCount : VMCommandBase<QuestionPopupVM>
+        {
+            private readonly int amount;
+
+            public ChangeQuestionCount(QuestionPopupVM parentViewModel, int amount) : base(parentViewModel)
+            {
+                this.amount = amount;
+            }
+
+            public override bool CanExecute(object? parameter) => parentViewModel.QuestionCount + amount >= 0;
+
+            public override void Execute(object? parameter)
+            {
+                parentViewModel.QuestionCountText = (parentViewModel.QuestionCount + amount).ToString()!;
             }
         }
 
